@@ -289,6 +289,7 @@ export default function PaymentsPage() {
   const [parentIds, setParentIds] = useState<number[]>([]);
   const [computing, setComputing] = useState(false);
   const [editing, setEditing] = useState<PaymentRow | null>(null);
+  const [receipt, setReceipt] = useState<ReceiptData | null>(null);
   const [showAdvanced, setShowAdvanced] = useState(false);
 
   const classesQ = useQuery({
