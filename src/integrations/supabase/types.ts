@@ -823,32 +823,47 @@ export type Database = {
       }
       tenants: {
         Row: {
+          bank_account_name: string | null
+          bank_account_no: string | null
+          bank_name: string | null
           created_at: string
           deleted_at: string | null
           id: number
           is_platform: boolean
           name: string
           owner_user_id: string | null
+          payment_note: string | null
+          payment_qr_url: string | null
           timezone: string
           updated_at: string
         }
         Insert: {
+          bank_account_name?: string | null
+          bank_account_no?: string | null
+          bank_name?: string | null
           created_at?: string
           deleted_at?: string | null
           id?: number
           is_platform?: boolean
           name: string
           owner_user_id?: string | null
+          payment_note?: string | null
+          payment_qr_url?: string | null
           timezone?: string
           updated_at?: string
         }
         Update: {
+          bank_account_name?: string | null
+          bank_account_no?: string | null
+          bank_name?: string | null
           created_at?: string
           deleted_at?: string | null
           id?: number
           is_platform?: boolean
           name?: string
           owner_user_id?: string | null
+          payment_note?: string | null
+          payment_qr_url?: string | null
           timezone?: string
           updated_at?: string
         }

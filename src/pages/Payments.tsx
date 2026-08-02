@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Calculator, Wallet, CheckCircle2, Search, X, ChevronDown, ChevronLeft, ChevronRight, SlidersHorizontal } from "lucide-react";
+import { Calculator, Wallet, CheckCircle2, Search, X, ChevronDown, ChevronLeft, ChevronRight, SlidersHorizontal, Printer } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { PageHeader } from "@/features/layout/PageHeader";
 import { Card, CardContent } from "@/components/ui/card";
@@ -36,6 +36,7 @@ import {
 import { Label } from "@/components/ui/label";
 import { formatVND, formatDate } from "@/lib/format";
 import { toast } from "@/hooks/use-toast";
+import { ReceiptDialog, type ReceiptData } from "@/features/payments/ReceiptDialog";
 
 type PaymentRow = {
   id: number;
@@ -288,6 +289,7 @@ export default function PaymentsPage() {
   const [parentIds, setParentIds] = useState<number[]>([]);
   const [computing, setComputing] = useState(false);
   const [editing, setEditing] = useState<PaymentRow | null>(null);
+  const [receipt, setReceipt] = useState<ReceiptData | null>(null);
   const [showAdvanced, setShowAdvanced] = useState(false);
 
   const classesQ = useQuery({
@@ -668,9 +670,36 @@ export default function PaymentsPage() {
                         )}
                       </TableCell>
                       <TableCell className="text-right">
-                        <Button size="sm" variant="outline" onClick={() => setEditing(r)}>
-                          <Wallet className="mr-1 h-3.5 w-3.5" /> Thanh toán
-                        </Button>
+                        <div className="flex justify-end gap-2">
+                          <Button
+                            size="sm"
+                            variant="ghost"
+                            title="Xuất phiếu học phí"
+                            onClick={() =>
+                              setReceipt({
+                                id: r.id,
+                                month: r.month,
+                                studentName: r.students?.profiles?.full_name ?? "—",
+                                className: r.class_enrollments?.classes?.name ?? "—",
+                                subject: r.class_enrollments?.classes?.subject ?? null,
+                                sessionCount: r.session_count,
+                                attendedCount: r.attended_count,
+                                lateCount: r.late_count,
+                                absentCount: r.absent_count,
+                                excusedCount: r.excused_count,
+                                pricePerSession: r.price_per_session,
+                                totalAmount: r.total_amount,
+                                paidAmount: r.paid_amount,
+                                note: r.note,
+                              })
+                            }
+                          >
+                            <Printer className="mr-1 h-3.5 w-3.5" /> Phiếu thu
+                          </Button>
+                          <Button size="sm" variant="outline" onClick={() => setEditing(r)}>
+                            <Wallet className="mr-1 h-3.5 w-3.5" /> Thanh toán
+                          </Button>
+                        </div>
                       </TableCell>
                     </TableRow>
                   );
@@ -682,6 +711,7 @@ export default function PaymentsPage() {
       </Card>
 
       <PaymentDialog payment={editing} onClose={() => setEditing(null)} />
+      <ReceiptDialog data={receipt} onClose={() => setReceipt(null)} />
     </div>
   );
 }
