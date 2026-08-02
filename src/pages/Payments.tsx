@@ -691,6 +691,8 @@ export default function PaymentsPage() {
                                 totalAmount: r.total_amount,
                                 paidAmount: r.paid_amount,
                                 note: r.note,
+                                studentId: r.student_id,
+                                classId: r.class_enrollments?.classes?.id ?? 0,
                               })
                             }
                           >
