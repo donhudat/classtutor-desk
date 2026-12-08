@@ -1,0 +1,3 @@
+- [ ] Add teacher bulk attendance for eligible sessions in a selected class and month.
+- [ ] Add quarterly tuition summaries for teachers and parents while retaining monthly records.
+- [ ] Test attendance eligibility and quarterly totals, then verify both flows in the preview.

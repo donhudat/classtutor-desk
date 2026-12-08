@@ -1,0 +1,2 @@
+Keep payment records monthly; quarterly views aggregate existing monthly rows so calculation and payment entry remain unchanged.
+Keep month-wide attendance in a separate sessions feature dialog so the existing per-session workflow remains available.
